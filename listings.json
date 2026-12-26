@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Placeholder: First-birthday cake smash baker (Southampton)",
+    "area": "Southampton",
+    "category": "Milestones",
+    "featured": true,
+    "details": "Swap this row with a local Shirley, Portswood, or Bitterne baker offering allergy-aware smash cakes.",
+    "perk": "Sample partner perk: 10% off when mums mention the app"
+  },
+  {
+    "title": "Placeholder: Relaxed newborn & toddler photographer (Southampton)",
+    "area": "Southampton",
+    "category": "Milestones",
+    "featured": true,
+    "details": "Swap with a local photographer who welcomes sensory breaks, feeding pauses, and shy toddlers.",
+    "perk": "Sample partner perk: 1 bonus digital print"
+  },
+  {
+    "title": "Placeholder: Buggy-friendly postnatal Pilates & pelvic rehab (Southampton)",
+    "area": "Southampton",
+    "category": "Pilates & Rehab",
+    "featured": true,
+    "details": "Swap with a local instructor offering baby-on-mat sessions, seated options, and trauma-aware cueing.",
+    "perk": "Sample partner perk: Discounted taster class"
+  },
+  {
+    "title": "Placeholder: Family café with enclosed toddler corner (Southampton)",
+    "area": "Southampton",
+    "category": "Kid-Occupied Spaces",
+    "featured": true,
+    "details": "Swap with a local café offering step-free buggy space, changing table, and quieter morning hours.",
+    "perk": "Sample partner perk: Free babyccino with any hot drink"
+  },
+  {
+    "title": "Southampton SEND, chronic pain & mum peer meetups",
+    "area": "Southampton",
+    "category": "Support Groups",
+    "featured": false,
+    "details": "Add verified community centre, library rhyme-time, and parent-carer forum sessions across SO14–SO19.",
+    "perk": ""
+  },
+  {
+    "title": "Placeholder: UK independent baby & toddler clothes offer",
+    "area": "UK-wide / Online",
+    "category": "Offers",
+    "featured": true,
+    "details": "Swap with any UK small business selling soft, tag-free sensory-friendly clothes with postal delivery.",
+    "perk": "Sample UK-wide perk: Partner discount code"
+  },
+  {
+    "title": "Placeholder: Partner slot — Winchester / Portsmouth / Bournemouth",
+    "area": "Hampshire & Dorset",
+    "category": "Milestones",
+    "featured": true,
+    "details": "Duplicate this block with any UK town name in the area field and the dropdown adds that town automatically.",
+    "perk": "Sample regional perk: Local booking bonus"
+  }
+]
