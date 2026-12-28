@@ -235,6 +235,23 @@ function populateAreas() {
   select.innerHTML = options.join("");
 }
 
+function handleCodeCopy(event) {
+  const btn = event.currentTarget;
+  const code = btn.dataset.code;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(
+      () => {
+        btn.textContent = "Copied: " + code;
+      },
+      () => {
+        btn.textContent = "Code: " + code;
+      }
+    );
+  } else {
+    btn.textContent = "Code: " + code;
+  }
+}
+
 function renderListings() {
   const area = document.getElementById("areaFilter").value;
   const category = document.getElementById("categoryFilter").value;
@@ -253,47 +270,42 @@ function renderListings() {
 
   wrap.innerHTML = filtered
     .map(
-      (item) => `
-      <article class="card">
-        <div class="listing-meta">
-          <span class="badge">${item.area}</span>
-          <span class="badge">${item.category}</span>
-          ${item.featured ? '<span class="badge">Partner slot</span>' : '<span class="badge">Free listing</span>'}
-        </div>
-        <h3>${item.title}</h3>
-        <div class="bubble">${item.details}</div>
-        ${item.perk ? `<div class="bubble notice-bubble">${item.perk}</div>` : ""}
-        <div class="row-actions">
-          ${item.code ? `<button type="button" class="secondary-btn copy-code-btn" data-code="${item.code}">Copy code: ${item.code}</button>` : ""}
-          ${item.url ? `<a class="primary-btn link-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.linkLabel || "Visit"}</a>` : ""}
-        </div>
-      </article>`
-    )
-    .join("");
-
-  wrap.querySelectorAll(".copy-code-btn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const code = btn.dataset.code;
-try {
-await navigator.clipboard.writeText(code);
-btn.textContent = Copied: ${code};
-} catch {
-btn.textContent = Code: ${code};
-}
-});
+      (item) =>
+        '<article class="card">' +
+        '<div class="listing-meta">' +
+        '<span class="badge">' + item.area + "</span>" +
+        '<span class="badge">' + item.category + "</span>" +
+        (item.featured ? '<span class="badge">Partner slot</span>' : '<span class="badge">Free listing</span>') +
+        "</div>" +
+        "<h3>" + item.title + "</h3>" +
+        '<div class="bubble">' + item.details + "</div>" +
+        (item.perk ? '<div class="bubble notice-bubble">' + item.perk + "</div>" : "") +
+        '<div class="row-actions">' +
+(item.code ? 'Copy code: ' + item.code + "" : "") +
+(item.url ? '' + (item.linkLabel || "Visit") + "" : "") +
+"" +
+""
+)
+.join("");
+wrap.querySelectorAll(".copy-code-btn").forEach((btn) => {
+btn.addEventListener("click", handleCodeCopy);
 });
 }
 document.getElementById("areaFilter").addEventListener("change", renderListings);
 document.getElementById("categoryFilter").addEventListener("change", renderListings);
-async function loadListings() {
-try {
-const res = await fetch("listings.json");
-state.listings = await res.json();
-} catch {
-state.listings = [];
-}
+function loadListings() {
+fetch("listings.json?v=4")
+.then((res) => res.json())
+.then((data) => {
+state.listings = Array.isArray(data) ? data : [];
 populateAreas();
 renderListings();
+})
+.catch(() => {
+state.listings = [];
+populateAreas();
+renderListings();
+});
 }
 applySavedPreferences();
 renderExercises();
@@ -301,5 +313,5 @@ renderPrompt();
 renderJar();
 loadListings();
 if ("serviceWorker" in navigator) {
-navigator.serviceWorker.register("sw.js").catch(() => {});
+navigator.serviceWorker.register("sw.js?v=4").catch(() => {});
 }
