@@ -1,5 +1,5 @@
 ```javascript
-const CACHE = "soft-landing-v4";
+const CACHE = "soft-landing-v5";
 const FILES = [
   "./",
   "./index.html",
