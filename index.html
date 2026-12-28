@@ -1,176 +1,194 @@
 <!doctype html>
-<html lang="en-GB" data-theme="oat">
+<html lang="en" data-theme="oat">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#7a6248">
-  <title>Soft Landing — Mum Wellbeing &amp; Local Village</title>
+  <title>Soft Landing</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <header class="topbar">
     <div class="brand-row">
-      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M23 7a11 11 0 1 0 6 19 9 9 0 1 1-6-19z"></path>
-        <path d="M27 8v4M25 10h4"></path>
-      </svg>
+      <div id="brandArt" class="brand-mark" aria-hidden="true"></div>
       <div>
         <h1 class="brand">Soft Landing</h1>
-        <p class="subtitle">Zero-guilt resets &amp; UK mum village</p>
+        <p class="subtitle">Calm daily check-ins &amp; local village</p>
       </div>
     </div>
-    <div class="controls" aria-label="Comfort settings">
-      <select id="themeSelect" aria-label="Colour theme">
-        <option value="oat" selected>Soft Oat</option>
-        <option value="sage">Warm Sage</option>
-        <option value="lavender">Muted Lavender</option>
-        <option value="pastel">Soft Pastels</option>
-        <option value="gothic">Gothic Outline</option>
-        <option value="rave">Rave Neon</option>
+    <div class="controls" aria-label="Look settings">
+      <select id="themeSelect" aria-label="Theme">
+        <option value="oat" selected>Oat</option>
+        <option value="sage">Sage</option>
+        <option value="lavender">Lavender</option>
+        <option value="pastel">Pastel</option>
+        <option value="gothic">Gothic</option>
+        <option value="rave">Neon</option>
       </select>
-      <button id="calmToggle" type="button" class="pill-btn" aria-pressed="false">
-        Calm: Off
-      </button>
+      <button id="calmToggle" type="button" class="pill-btn" aria-pressed="false">Calm: Off</button>
     </div>
   </header>
 
   <main class="container">
-    <section id="tab-reset" class="panel active" aria-label="Daily Reset">
+    <section id="tab-reset" class="panel active" aria-label="Check-in">
       <div class="card hero-card">
         <div class="hero-copy">
-          <span class="badge">No streaks • No guilt</span>
-          <h2>How is your battery right now?</h2>
+          <span class="badge">Zero pressure</span>
+          <h2>Pick your pace today</h2>
         </div>
-        <svg class="hero-art" viewBox="0 0 96 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M26 20c0-4 4-4 4-8"></path>
-          <path d="M40 19c0-4 4-4 4-8"></path>
-          <path d="M54 20c0-4 4-4 4-8"></path>
-          <rect x="16" y="27" width="52" height="32" rx="14" fill="var(--soft)"></rect>
-          <path d="M68 33h6a8 8 0 0 1 0 16h-6"></path>
-          <path d="M12 65h60"></path>
-          <circle cx="82" cy="16" r="3" fill="currentColor"></circle>
-        </svg>
+        <div id="heroArt" class="hero-art" aria-hidden="true"></div>
       </div>
 
       <div class="card">
-        <div class="energy-grid" role="group" aria-label="Energy level">
-          <button type="button" class="energy-btn active" data-level="flare">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
-            <span>Flare / overload</span>
-          </button>
-          <button type="button" class="energy-btn" data-level="fumes">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
-            <span>On fumes</span>
-          </button>
-          <button type="button" class="energy-btn" data-level="steady">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
-            <span>Steady</span>
-          </button>
-          <button type="button" class="energy-btn" data-level="ten">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"></path></svg>
-            <span>10 spare mins</span>
-          </button>
+        <div class="energy-grid" role="group" aria-label="Pace">
+          <button type="button" class="energy-btn active" data-level="flare">Low flare</button>
+          <button type="button" class="energy-btn" data-level="fumes">Tired</button>
+          <button type="button" class="energy-btn" data-level="steady">Okay</button>
+          <button type="button" class="energy-btn" data-level="ten">10 mins</button>
         </div>
         <div id="promptBox" class="bubble main-bubble" aria-live="polite"></div>
         <div class="row-actions">
-          <button id="anotherPromptBtn" type="button" class="secondary-btn">Next idea</button>
-          <button id="donePromptBtn" type="button" class="primary-btn">+ Count tiny win</button>
+          <button id="anotherPromptBtn" type="button" class="secondary-btn">Swap tip</button>
+          <button id="donePromptBtn" type="button" class="primary-btn">Save win</button>
         </div>
       </div>
 
       <div class="card">
         <div class="split-head">
-          <h2>Kindness Jar</h2>
-          <span id="jarCount" class="badge">0 tiny wins</span>
+          <h2>Win Jar</h2>
+          <span id="jarCount" class="badge">0 saved</span>
         </div>
         <div class="tile-grid-3">
-          <button type="button" class="tile-btn" data-basic="water">
-            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"></path></svg>
-            <span>Water</span>
-          </button>
-          <button type="button" class="tile-btn" data-basic="food">
-            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-4 0-7 3-7 7a7 7 0 0 0 14 0c0-4-3-7-7-7z"></path><path d="M12 7c0-2 1.5-4 4-4"></path></svg>
-            <span>Snack</span>
-          </button>
-          <button type="button" class="tile-btn" data-basic="rest">
-            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.5 3.5 5.5 5 9 5s6.5-1.5 9-5"></path><path d="M7 15.5l-1.5 2.5M12 17v3M17 15.5l1.5 2.5"></path></svg>
-            <span>Eyes shut</span>
-          </button>
+          <button type="button" class="tile-btn" data-basic="water">Drink</button>
+          <button type="button" class="tile-btn" data-basic="food">Bite</button>
+          <button type="button" class="tile-btn" data-basic="rest">Pause</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>60s visual breath</h2>
+        <h2>One-minute breath</h2>
         <div class="breath-stage">
           <div id="breathOrb" class="breath-orb" aria-hidden="true"></div>
           <div>
-            <p id="breathCue" class="breath-cue">Tap start when ready</p>
+            <p id="breathCue" class="breath-cue">Press begin below</p>
             <span id="breathTimer" class="muted">60s</span>
           </div>
         </div>
         <div class="row-actions">
-          <button id="breathBtn" type="button" class="primary-btn">Start 60s</button>
+          <button id="breathBtn" type="button" class="primary-btn">Begin</button>
         </div>
       </div>
     </section>
 
-    <section id="tab-core" class="panel" aria-label="Core and Pelvic Floor">
+    <section id="tab-core" class="panel" aria-label="Core care">
       <div class="tile-grid-2">
         <div class="card mini-card">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-          <h3>Diastasis recti</h3>
-          <p class="muted">Natural widening between front tummy muscles after pregnancy.</p>
+          <h3>Tummy gap</h3>
+          <p class="muted">Front abdominal muscles gently widen during pregnancy.</p>
         </div>
         <div class="card mini-card">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9c2.5 7 13.5 7 16 0"></path><path d="M6 15c3 3 9 3 12 0"></path></svg>
-          <h3>Soften too</h3>
-          <p class="muted">Pelvic floor release matters as much as lifting, especially in flares.</p>
+          <h3>Full release</h3>
+          <p class="muted">Relaxing pelvic muscles counts just as much as lifting them.</p>
         </div>
       </div>
-
       <div id="exerciseCards" class="card-stack"></div>
-
       <div class="card">
-        <div class="bubble notice-bubble">
-          Pause stronger movement and check with your GP or an NHS pelvic health physio (self-referral exists in many UK areas) for heaviness, bulging, pain, leaking, or tummy coning.
-        </div>
+        <div class="bubble notice-bubble">Ask a doctor or pelvic physio for advice if you feel dragging, soreness, leaks, or bulging.</div>
       </div>
     </section>
 
-    <section id="tab-hard" class="panel" aria-label="Hard Day Support">
+    <section id="tab-hard" class="panel" aria-label="Tough day">
       <div class="card hero-card">
         <div class="hero-copy">
-          <h2>Rough day? You are enough.</h2>
-          <p class="muted">Flares, overload, PTSD triggers, and zero sleep make tiny tasks heavy.</p>
+          <h2>Slow days count too</h2>
+          <p class="muted">Keeping everyone safe is plenty when energy runs low.</p>
         </div>
-        <svg class="hero-art-sm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M32 52S12 39 12 24a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 15-20 28-20 28z" fill="var(--soft)"></path>
-        </svg>
+        <div id="supportArt" class="hero-art-sm" aria-hidden="true"></div>
       </div>
 
       <div class="tile-grid-2">
         <div class="card mini-card">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18h16M7 14h10M10 10h4"></path></svg>
-          <h3>Bare floor</h3>
-          <p class="muted">Kids fed, water nearby, safe spot to rest. Leave the rest.</p>
+          <h3>Essentials only</h3>
+          <p class="muted">Meals, drinks, and a comfy corner come first.</p>
         </div>
         <div class="card mini-card">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V15h8v-1.5A6 6 0 0 0 12 3z"></path></svg>
-          <h3>Dim &amp; soften</h3>
-          <p class="muted">One lamp on, earplugs in where you still hear the kids.</p>
+          <h3>Softer room</h3>
+          <p class="muted">Switch to one warm lamp and gentle ear protection.</p>
         </div>
         <div class="card mini-card">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"></path><path d="M9 7v2M15 7v2"></path></svg>
-          <h3>Towel + bowls</h3>
-          <p class="muted">Two plastic bowls and a splash of water, or calm TV guilt-free.</p>
+          <h3>Easy floor play</h3>
+          <p class="muted">Set out plastic cups on a towel or pick a quiet show.</p>
         </div>
         <div class="card mini-card">
-          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 10h14l-1.5 9h-11z"></path><path d="M9 10V7a3 3 0 0 1 6 0v3"></path></svg>
-          <h3>Sofa basket</h3>
-          <p class="muted">Oatcakes, cheese, bananas, and tissues in arm's reach.</p>
+          <h3>Reachable food</h3>
+          <p class="muted">Keep fruit, crackers, and water right beside your seat.</p>
         </div>
       </div>
 
       <div class="card">
-        <h2>One-tap backup text</h2>
+        <h2>Quick help message</h2>
+        <div class="bubble">Having a tough afternoon — could you pop round with milk or sit with the little ones briefly?</div>
+        <div class="row-actions">
+          <button id="copyHelpBtn" type="button" class="primary-btn">Copy message</button>
+          <span id="copyStatus" class="muted" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Saved contact (device only)</h2>
+        <label class="field-label" for="contactName">Contact name</label>
+        <input id="contactName" type="text" placeholder="Friend or family">
+        <label class="field-label" for="contactPhone">Phone</label>
+        <input id="contactPhone" type="tel" placeholder="Phone number">
+        <div class="row-actions">
+          <button id="saveContactBtn" type="button" class="secondary-btn">Save</button>
+          <a id="callContactLink" class="primary-btn link-btn hidden" href="#">Ring</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Support lines</h2>
+        <div class="bubble-stack">
+          <div class="bubble"><strong>NHS 111:</strong> dial 111 for urgent mental health help.</div>
+          <div class="bubble"><strong>Samaritans:</strong> dial 116 123 any hour, free.</div>
+          <div class="bubble"><strong>PANDAS:</strong> dial 0808 1961 776 for parent support.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-local" class="panel" aria-label="Local">
+      <div class="card">
+        <h2>Local services &amp; shops</h2>
+        <div class="filter-grid">
+          <div>
+            <label class="field-label" for="areaFilter">Area</label>
+            <select id="areaFilter"></select>
+          </div>
+          <div>
+            <label class="field-label" for="categoryFilter">Type</label>
+            <select id="categoryFilter">
+              <option value="all">All</option>
+              <option value="Milestones">Milestones</option>
+              <option value="Offers">Offers</option>
+              <option value="Pilates & Rehab">Pilates &amp; Rehab</option>
+              <option value="Kid-Occupied Spaces">Kid-Occupied Spaces</option>
+              <option value="Support Groups">Support Groups</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="listingsWrap" class="card-stack" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button type="button" class="tab-btn active" data-tab="reset">Reset</button>
+    <button type="button" class="tab-btn" data-tab="core">Core</button>
+    <button type="button" class="tab-btn" data-tab="hard">Support</button>
+    <button type="button" class="tab-btn" data-tab="local">Local</button>
+  </nav>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
