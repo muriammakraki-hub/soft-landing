@@ -274,3 +274,32 @@ function renderListings() {
   wrap.querySelectorAll(".copy-code-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const code = btn.dataset.code;
+try {
+await navigator.clipboard.writeText(code);
+btn.textContent = Copied: ${code};
+} catch {
+btn.textContent = Code: ${code};
+}
+});
+});
+}
+document.getElementById("areaFilter").addEventListener("change", renderListings);
+document.getElementById("categoryFilter").addEventListener("change", renderListings);
+async function loadListings() {
+try {
+const res = await fetch("listings.json");
+state.listings = await res.json();
+} catch {
+state.listings = [];
+}
+populateAreas();
+renderListings();
+}
+applySavedPreferences();
+renderExercises();
+renderPrompt();
+renderJar();
+loadListings();
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("sw.js").catch(() => {});
+}
