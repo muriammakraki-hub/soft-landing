@@ -196,6 +196,40 @@ function renderListings() {
   });
 
   if (!filtered.length) {
+    wrap.innerHTML = '<div class="card"><div class="bubble">No listings match that filter yet.</div></div>';
+    return;
+  }
+
+  wrap.innerHTML = filtered
+    .map(
+      (item) => `
+      <article class="card">
+        <div class="listing-meta">
+          <span class="badge">${item.area}</span>
+          <span class="badge">${item.category}</span>
+          ${item.featured ? '<span class="badge">Partner slot</span>' : '<span class="badge">Free listing</span>'}
+        </div>
+        <h3>${item.title}</h3>
+        <div class="bubble">${item.details}</div>
+        ${item.perk ? `<div class="bubble notice-bubble">${item.perk}</div>` : ""}
+        <div class="row-actions">
+          ${item.code ? `<button type="button" class="secondary-btn copy-code-btn" data-code="${item.code}">Copy code: ${item.code}</button>` : ""}
+          ${item.url ? `<a class="primary-btn link-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.linkLabel || "Visit"}</a>` : ""}
+        </div>
+      </article>`
+    )
+    .join("");
+
+  wrap.querySelectorAll(".copy-code-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.dataset.code;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = `Copied: ${code}`;
+      } catch {
+        btn.textContent = `Code: ${code}`;
+      }
+  if (!filtered.length) {
     wrap.innerHTML = '<div class="card"><p class="muted">No listings match that filter yet.</p></div>';
     return;
   }
