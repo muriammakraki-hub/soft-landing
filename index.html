@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en-GB" data-theme="sage">
+<html lang="en-GB" data-theme="oat">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#5f7367">
+  <meta name="theme-color" content="#7a6248">
   <title>Soft Landing — Mum Wellbeing &amp; Local Village</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <header class="topbar">
     <div>
       <h1 class="brand">Soft Landing</h1>
-      <p class="subtitle">Low-demand resets, gentle core care &amp; UK mum village</p>
+      <p class="subtitle">Gentle resets, core care &amp; UK mum village</p>
     </div>
     <div class="controls" aria-label="Comfort settings">
       <select id="themeSelect" aria-label="Colour theme">
@@ -32,18 +32,17 @@
   <main class="container">
     <section id="tab-reset" class="panel active" aria-label="Daily Reset">
       <div class="card">
-        <h2>How much capacity do you have right now?</h2>
-        <p class="muted">No streaks and no catching up. Pick what fits your body today.</p>
+        <h2>How is your battery today?</h2>
         <div class="energy-grid" role="group" aria-label="Energy level">
           <button type="button" class="energy-btn active" data-level="flare">Flare / overload</button>
           <button type="button" class="energy-btn" data-level="fumes">Running on fumes</button>
           <button type="button" class="energy-btn" data-level="steady">Steady</button>
           <button type="button" class="energy-btn" data-level="ten">10 spare mins</button>
         </div>
-        <div id="promptBox" class="prompt-box" aria-live="polite"></div>
+        <div id="promptBox" class="bubble main-bubble" aria-live="polite"></div>
         <div class="row-actions">
-          <button id="anotherPromptBtn" type="button" class="secondary-btn">Show another</button>
-          <button id="donePromptBtn" type="button" class="primary-btn">Count this tiny win</button>
+          <button id="anotherPromptBtn" type="button" class="secondary-btn">Next idea</button>
+          <button id="donePromptBtn" type="button" class="primary-btn">Count tiny win</button>
         </div>
       </div>
 
@@ -52,19 +51,22 @@
           <h2>Kindness Jar</h2>
           <span id="jarCount" class="badge">0 tiny wins</span>
         </div>
-        <p class="muted">This number only ever goes up. Missing a week takes nothing away.</p>
+        <div class="bubble">Only goes up. Rough nights never reset this.</div>
         <div class="basics-row">
-          <button type="button" class="basic-btn" data-basic="water">Water sipped</button>
-          <button type="button" class="basic-btn" data-basic="food">Food eaten</button>
-          <button type="button" class="basic-btn" data-basic="rest">Eyes rested</button>
+          <button type="button" class="basic-btn" data-basic="water">Water</button>
+          <button type="button" class="basic-btn" data-basic="food">Snack</button>
+          <button type="button" class="basic-btn" data-basic="rest">Eyes shut</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>60-second slow breath</h2>
-        <p id="breathCue" class="breath-cue">Press start when you are ready.</p>
+        <h2>60-second visual breath</h2>
+        <div class="breath-stage">
+          <div id="breathOrb" class="breath-orb" aria-hidden="true"></div>
+          <p id="breathCue" class="breath-cue">Tap start when ready</p>
+        </div>
         <div class="row-actions">
-          <button id="breathBtn" type="button" class="primary-btn">Start 60s breath</button>
+          <button id="breathBtn" type="button" class="primary-btn">Start 60s</button>
           <span id="breathTimer" class="muted">60s</span>
         </div>
       </div>
@@ -72,47 +74,37 @@
 
     <section id="tab-core" class="panel" aria-label="Core and Pelvic Floor">
       <div class="card">
-        <h2>Gentle core &amp; pelvic floor care</h2>
-        <p>Pregnancy and birth stretch the tummy wall (including diastasis recti, where the front tummy muscles widen) and load the pelvic floor hammock. Letting muscles soften and release matters just as much as lifting, especially during stress, trauma tension, or fibromyalgia flares.</p>
+        <h2>Core &amp; pelvic floor basics</h2>
+        <div class="bubble-stack">
+          <div class="bubble"><strong>Diastasis recti:</strong> the natural widening between the front tummy muscles after pregnancy.</div>
+          <div class="bubble"><strong>Pelvic floor:</strong> the muscle hammock supporting bladder, bowel, and womb.</div>
+          <div class="bubble"><strong>Softening matters:</strong> letting go matters as much as lifting, especially with stress or pain flares.</div>
+        </div>
       </div>
 
-      <div class="card">
-        <h3>1. 360° connection breath (seated or lying down)</h3>
-        <p>Rest ribs gently over your pelvis. Breathe in softly through your nose so your side ribs and lower tummy widen and your pelvic floor relaxes down. Breathe out gently as if fogging a mirror while lightly drawing the pelvic floor up and inward, then fully let go before the next breath.</p>
-      </div>
+      <div id="exerciseCards" class="card-stack"></div>
 
       <div class="card">
-        <h3>2. Seated pelvic tilts</h3>
-        <p>Sit near the front of a firm chair or sofa with feet flat. Exhale gently and tilt your tailbone slightly under; inhale and return to neutral. Try 5 slow rounds without holding your breath.</p>
-      </div>
-
-      <div class="card">
-        <h3>3. Lying heel slides</h3>
-        <p>Lie on your back with knees bent. Exhale softly as you slide one heel along the floor until the leg is comfortable, keeping your ribs calm. Inhale to slide back. Stop before any tummy doming or aching.</p>
-      </div>
-
-      <div class="card">
-        <h3>4. Everyday lifting cue</h3>
-        <p>When lifting a toddler, buggy, or washing basket, start your gentle exhale just before you lift instead of holding your breath and pushing downward.</p>
-        <p class="notice">Pause stronger exercise and speak to your GP or ask for an NHS pelvic health physiotherapist referral (many UK areas accept self-referral) if you notice vaginal heaviness or bulging, pain, ongoing leaking, or tummy coning.</p>
+        <div class="bubble notice-bubble">
+          Pause stronger movement and check with your GP or an NHS pelvic health physio (many UK areas accept self-referral) for heaviness, bulging, pain, ongoing leaking, or tummy coning.
+        </div>
       </div>
     </section>
 
     <section id="tab-hard" class="panel" aria-label="Hard Day Support">
       <div class="card">
-        <h2>You are not failing</h2>
-        <p>A loud house, pain flare, sensory overload, PTSD trigger, or broken sleep makes ordinary tasks heavy. Doing the bare minimum today keeps everyone safe.</p>
+        <h2>Rough day? You are doing enough.</h2>
+        <div class="bubble">Pain flares, sensory overload, PTSD triggers, and zero sleep make small jobs heavy. Keeping everyone safe is a win.</div>
       </div>
 
       <div class="card">
-        <h2>5 practical obstacle swaps</h2>
-        <ol class="clean-list">
-          <li>Cut today to three basics: kids fed, water within reach, safe place to rest.</li>
-          <li>Turn off overhead lights, switch on one lamp, and use earplugs that still let you hear the kids.</li>
-          <li>Put a towel on the kitchen floor with two plastic bowls and a cup of water, or use calm TV guilt-free.</li>
-          <li>Keep zero-prep snacks (oatcakes, cheese, bananas) beside the sofa or bed.</li>
-          <li>Use the one-tap help text below instead of writing a message from scratch.</li>
-        </ol>
+        <h2>Quick resets (pick just one)</h2>
+        <div class="bubble-stack">
+          <div class="bubble"><strong>Bare floor:</strong> food, water nearby, safe place to sit. Leave the rest.</div>
+          <div class="bubble"><strong>Lower noise &amp; light:</strong> one lamp on, earplugs in where you still hear the kids.</div>
+          <div class="bubble"><strong>Zero-prep play:</strong> towel on the kitchen floor with two bowls and a splash of water.</div>
+          <div class="bubble"><strong>Sofa basket:</strong> oatcakes, cheese, bananas, and tissues within arm's reach.</div>
+        </div>
         <div class="row-actions">
           <button id="copyHelpBtn" type="button" class="primary-btn">Copy help text</button>
           <span id="copyStatus" class="muted" aria-live="polite"></span>
@@ -120,32 +112,32 @@
       </div>
 
       <div class="card">
-        <h2>Private trusted contact (saved on this phone only)</h2>
+        <h2>Private trusted contact</h2>
+        <div class="bubble">Saved only on this phone, never uploaded.</div>
         <label class="field-label" for="contactName">Name</label>
-        <input id="contactName" type="text" placeholder="e.g. Sister, neighbour, friend">
+        <input id="contactName" type="text" placeholder="Sister, neighbour, friend">
         <label class="field-label" for="contactPhone">Phone number</label>
-        <input id="contactPhone" type="tel" placeholder="e.g. 07700 900123">
+        <input id="contactPhone" type="tel" placeholder="07700 900123">
         <div class="row-actions">
-          <button id="saveContactBtn" type="button" class="secondary-btn">Save on device</button>
-          <a id="callContactLink" class="primary-btn link-btn hidden" href="#">Call contact</a>
+          <button id="saveContactBtn" type="button" class="secondary-btn">Save</button>
+          <a id="callContactLink" class="primary-btn link-btn hidden" href="#">Call</a>
         </div>
       </div>
 
       <div class="card">
-        <h2>Human support in the UK</h2>
-        <ul class="clean-list">
-          <li><strong>NHS 111</strong>: Call 111 and choose the mental health option for urgent help, or contact your GP / health visitor.</li>
-          <li><strong>Samaritans</strong>: Call 116 123 (free, 24/7 listening support).</li>
-          <li><strong>PANDAS Foundation</strong>: Call 0808 1961 776 (perinatal mental health support for parents).</li>
-        </ul>
-        <p class="notice">This app shares everyday wellbeing prompts and peer signposting. It does not provide medical care, diagnosis, or trauma therapy.</p>
+        <h2>UK support lines</h2>
+        <div class="bubble-stack">
+          <div class="bubble"><strong>NHS 111:</strong> call 111 (mental health option) or contact your GP / health visitor.</div>
+          <div class="bubble"><strong>Samaritans:</strong> 116 123 (free, 24/7 listening).</div>
+          <div class="bubble"><strong>PANDAS Foundation:</strong> 0808 1961 776 (perinatal parent support).</div>
+        </div>
       </div>
     </section>
 
     <section id="tab-local" class="panel" aria-label="Local and UK Village">
       <div class="card">
         <h2>Local &amp; UK Village</h2>
-        <p class="muted">Starts in Southampton and expands across UK towns as partners join. Sample partner cards below are placeholders ready to edit in <code>listings.json</code>.</p>
+        <div class="bubble">Starts in Southampton and grows town by town across the UK.</div>
         <div class="filter-grid">
           <div>
             <label class="field-label" for="areaFilter">Area</label>
@@ -155,9 +147,9 @@
             <label class="field-label" for="categoryFilter">Category</label>
             <select id="categoryFilter">
               <option value="all">All categories</option>
-              <option value="Milestones">Milestones (photos, cake smash)</option>
-              <option value="Offers">Clothes &amp; family offers</option>
-              <option value="Pilates & Rehab">Pilates &amp; pelvic rehab</option>
+              <option value="Milestones">Milestones</option>
+              <option value="Offers">Clothes &amp; offers</option>
+              <option value="Pilates & Rehab">Pilates &amp; rehab</option>
               <option value="Kid-Occupied Spaces">Kid-occupied spaces</option>
               <option value="Support Groups">Free support groups</option>
             </select>
@@ -166,11 +158,6 @@
       </div>
 
       <div id="listingsWrap" class="listings-wrap" aria-live="polite"></div>
-
-      <div class="card">
-        <h3>Run a family business anywhere in the UK?</h3>
-        <p class="muted">Photographers, cake-smash bakers, children’s shops, family cafés, and postnatal Pilates teachers can list a featured perk slot. Support groups stay free.</p>
-      </div>
     </section>
   </main>
 
@@ -181,6 +168,6 @@
     <button type="button" class="tab-btn" data-tab="local">Local</button>
   </nav>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
