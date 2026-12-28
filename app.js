@@ -1,25 +1,63 @@
 const PROMPTS = {
   flare: [
-    "Stay lying down or seated. Unclench your jaw and drop your tongue from the roof of your mouth.",
-    "Sip water within arm's reach. Nothing non-urgent needs doing this hour.",
-    "Dim one light or close your eyes for 45 seconds while the kids are in a safe spot."
+    "Stay lying down or seated. Unclench your jaw.",
+    "Take one sip of water within arm's reach.",
+    "Dim one lamp and rest your eyes for 45 seconds."
   ],
   fumes: [
-    "Drink half a glass of water before reheating your tea or coffee.",
-    "Eat one zero-prep snack (banana, oatcake, or cheese) right now.",
-    "Drop your shoulders away from your ears and take three long exhales."
+    "Drink half a glass of water before reheating your tea.",
+    "Grab one zero-prep snack (oatcake, cheese, banana).",
+    "Drop your shoulders and do three long exhales."
   ],
   steady: [
-    "Step by an open window or doorway for two minutes of daylight.",
-    "Try 4 gentle seated pelvic tilts with a full release on every inhale.",
-    "Fill a water bottle and leave it where you sit most often."
+    "Stand by an open window for two minutes of daylight.",
+    "Try 4 seated pelvic tilts, softening on each inhale.",
+    "Refill a water bottle where you sit most often."
   ],
   ten: [
-    "Lie on your back for 6 slow 360-degree connection breaths and 6 heel slides.",
-    "Pack a small sofa basket with snacks, tissues, and earplugs for tomorrow.",
-    "Message one trusted person a short hello before the evening rush."
+    "Do 6 slow 360-degree breaths and 6 lying heel slides.",
+    "Top up a sofa basket with snacks, tissues, and earplugs.",
+    "Send one quick hello to a friend before tea time."
   ]
 };
+
+const EXERCISES = [
+  {
+    title: "1. 360° connection breath",
+    steps: [
+      "Sit or lie with ribs resting softly over pelvis.",
+      "Inhale through your nose so side ribs widen and pelvic floor relaxes.",
+      "Exhale as if fogging a mirror, lightly lifting inward, then fully let go."
+    ],
+    videoUrl: ""
+  },
+  {
+    title: "2. Seated pelvic tilts",
+    steps: [
+      "Sit near the front of a chair or sofa, feet flat.",
+      "Exhale and tuck your tailbone gently under.",
+      "Inhale back to neutral. Repeat 5 slow times."
+    ],
+    videoUrl: ""
+  },
+  {
+    title: "3. Lying heel slides",
+    steps: [
+      "Lie on your back with knees bent and ribs relaxed.",
+      "Exhale as you slide one heel out along the floor.",
+      "Inhale back in. Stop before any tummy doming or ache."
+    ],
+    videoUrl: ""
+  },
+  {
+    title: "4. Exhale on lift",
+    steps: [
+      "Start a soft exhale right before lifting a toddler, buggy, or washing.",
+      "Keep your jaw loose instead of holding your breath."
+    ],
+    videoUrl: ""
+  }
+];
 
 const state = {
   level: "flare",
@@ -35,7 +73,7 @@ const promptBox = document.getElementById("promptBox");
 const jarCount = document.getElementById("jarCount");
 
 function applySavedPreferences() {
-  const savedTheme = localStorage.getItem("sl_theme") || "sage";
+  const savedTheme = localStorage.getItem("sl_theme") || "oat";
   document.documentElement.setAttribute("data-theme", savedTheme);
   themeSelect.value = savedTheme;
 
@@ -56,11 +94,22 @@ function updateCallLink(name, phone) {
   const cleanPhone = phone.replace(/[^\d+]/g, "");
   if (cleanPhone) {
     link.href = `tel:${cleanPhone}`;
-    link.textContent = name ? `Call ${name}` : "Call contact";
+    link.textContent = name ? `Call ${name}` : "Call";
     link.classList.remove("hidden");
   } else {
     link.classList.add("hidden");
   }
+}
+
+function renderExercises() {
+  const wrap = document.getElementById("exerciseCards");
+  wrap.innerHTML = EXERCISES.map((ex) => {
+    const bubbles = ex.steps.map((s) => `<div class="bubble">${s}</div>`).join("");
+    const media = ex.videoUrl
+      ? `<iframe class="video-frame" src="${ex.videoUrl}" title="${ex.title}" loading="lazy" allowfullscreen></iframe>`
+      : `<div class="video-placeholder">Video slot: paste a YouTube embed URL into <code>videoUrl</code> in <code>app.js</code> to show a demo clip here.</div>`;
+    return `<article class="card"><h3>${ex.title}</h3><div class="bubble-stack">${bubbles}</div>${media}</article>`;
+  }).join("");
 }
 
 function renderPrompt() {
@@ -116,21 +165,20 @@ document.getElementById("anotherPromptBtn").addEventListener("click", () => {
 });
 
 document.getElementById("donePromptBtn").addEventListener("click", addWin);
-
-document.querySelectorAll(".basic-btn").forEach((btn) => {
-  btn.addEventListener("click", addWin);
-});
+document.querySelectorAll(".basic-btn").forEach((btn) => btn.addEventListener("click", addWin));
 
 document.getElementById("breathBtn").addEventListener("click", () => {
   const btn = document.getElementById("breathBtn");
   const cue = document.getElementById("breathCue");
   const timer = document.getElementById("breathTimer");
+  const orb = document.getElementById("breathOrb");
 
   if (state.breathInterval) {
     clearInterval(state.breathInterval);
     state.breathInterval = null;
-    btn.textContent = "Start 60s breath";
-    cue.textContent = "Paused whenever you need.";
+    orb.classList.remove("expand");
+    btn.textContent = "Start 60s";
+    cue.textContent = "Paused whenever you need";
     timer.textContent = "60s";
     return;
   }
@@ -139,12 +187,15 @@ document.getElementById("breathBtn").addEventListener("click", () => {
   btn.textContent = "Stop";
   const tick = () => {
     const phase = (60 - left) % 10;
-    cue.textContent = phase < 4 ? "Breathe in softly through your nose..." : "Breathe out slowly and soften your jaw...";
+    const inhaling = phase < 4;
+    orb.classList.toggle("expand", inhaling);
+    cue.textContent = inhaling ? "Breathe in softly..." : "Breathe out and soften...";
     timer.textContent = `${left}s`;
     if (left <= 0) {
       clearInterval(state.breathInterval);
       state.breathInterval = null;
-      btn.textContent = "Start 60s breath";
+      orb.classList.remove("expand");
+      btn.textContent = "Start 60s";
       cue.textContent = "Done. One gentle minute counted.";
       addWin();
     }
@@ -223,53 +274,3 @@ function renderListings() {
   wrap.querySelectorAll(".copy-code-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const code = btn.dataset.code;
-      try {
-        await navigator.clipboard.writeText(code);
-        btn.textContent = `Copied: ${code}`;
-      } catch {
-        btn.textContent = `Code: ${code}`;
-      }
-  if (!filtered.length) {
-    wrap.innerHTML = '<div class="card"><p class="muted">No listings match that filter yet.</p></div>';
-    return;
-  }
-
-  wrap.innerHTML = filtered
-    .map(
-      (item) => `
-      <article class="card">
-        <div class="listing-meta">
-          <span class="badge">${item.area}</span>
-          <span class="badge">${item.category}</span>
-          ${item.featured ? '<span class="badge">Partner slot</span>' : '<span class="badge">Free listing</span>'}
-        </div>
-        <h3>${item.title}</h3>
-        <p>${item.details}</p>
-        ${item.perk ? `<p class="notice">${item.perk}</p>` : ""}
-      </article>`
-    )
-    .join("");
-}
-
-document.getElementById("areaFilter").addEventListener("change", renderListings);
-document.getElementById("categoryFilter").addEventListener("change", renderListings);
-
-async function loadListings() {
-  try {
-    const res = await fetch("listings.json");
-    state.listings = await res.json();
-  } catch {
-    state.listings = [];
-  }
-  populateAreas();
-  renderListings();
-}
-
-applySavedPreferences();
-renderPrompt();
-renderJar();
-loadListings();
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
-}
